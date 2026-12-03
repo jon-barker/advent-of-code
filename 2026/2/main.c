@@ -101,6 +101,26 @@ void free_map(HashMap *map) {
     free(map);
 }
 
+int where(const char *program, char target, int start_index) {
+    if (program == NULL || start_index < 0) {
+        return -1;
+    }
+
+    // Ensure we don't jump past the '\0' terminator
+    for (int i = 0; i < start_index; i++) {
+        if (program[i] == '\0') {
+            return -1;
+        }
+    }
+
+    for (int i = start_index; program[i] != '\0'; i++) {
+        if (program[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 int main(void)
 {
     FILE *fp = fopen("input.txt", "r");
@@ -142,6 +162,41 @@ int main(void)
     }
 
     printf("Part I: %d\n", distance);
+
+    s[strcspn(s, "\r\n")] = '\0';
+
+    pointer = 0;
+    distance = 0;
+    const char *base = "roygbv";
+
+    while (1) {
+    int found = 0;
+
+    for (int k = 0; k < 6; k++) {
+        int p = (pointer - k + 6) % 6;
+        int idx = where(s, base[p], 0); // Always search from 0, just like Python!
+
+        if (idx > -1) {
+            s[idx] = '.'; // "Delete" only this character, preserving everything before idx
+
+            if (p == pointer) {
+                distance += 6;
+            } else if (p < pointer) {
+                distance += (6 - pointer) + p;
+                pointer = p;
+            } else {
+                distance += (p - pointer);
+                pointer = p;
+            }
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found) {
+        break; // No roygbv characters left in s
+    }
+}
 
     printf("Part II: %d\n", distance);
 
