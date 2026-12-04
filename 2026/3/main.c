@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdbool.h> // technically not needed in C23 but the import prevents a red squiggly in vscode
 
+// hardcoding the input size...
 #define MAX_ROWS 141
 #define MAX_COLS 141
 
