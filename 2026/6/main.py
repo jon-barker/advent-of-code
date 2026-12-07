@@ -99,11 +99,7 @@ for i in range(29):
                 for dj in ({j - rem, j + rem}):
                     if (abs(47-di) + abs(30-dj)) == distances_2026[1] and (abs(29-di) + abs(59-dj)) == distances_2026[2] and (abs(56-di) + abs(35-dj)) == distances_2026[3]:            
                         print(di, dj)
-                        break
                 else:
                     continue
-                break
-            break
     else:
         continue
-    break
