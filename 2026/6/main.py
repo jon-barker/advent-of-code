@@ -90,6 +90,8 @@ t1, t2, t3 = d2026[1], d2026[2], d2026[3]
 distances_2026, _ = dijkstra(G, 2026)
 
 # Calibrate using the coords of 1, 2, 3
+# Note that we can't uniquely determine the coords of the top-left, there's multiple valid solutions
+# based on the 1, 2, 3 coords but they will all give the same coords for 2026
 for i in range(29):
     for j in range(56):
         if (abs(47-i) + abs(30-j)) == d1 and (abs(29-i) + abs(59-j)) == d2 and (abs(56-i) + abs(35-j)) == d3:            
