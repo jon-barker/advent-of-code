@@ -62,12 +62,42 @@ for node in G:
 # PART II
 
 target = 2026
-distances, predecessors = dijkstra(G, target)
+
+# Find the orientation of the corners. We know that points 1, 2, 3 are oriented as:
+#
+#                   2                        
+#    1 
+#         3
+#
+# so if we progress a diagonal wave from the top-left it'll hit 1 first
+# we can then find the relative diagonal that hits 2026.
+for c in corners:
+    distances, _ = dijkstra(G, c)
+    if distances[1] < distances[2] < distances[3]:
+        tl = c
+
+distances, _ = dijkstra(G, tl)
 d1 = distances[1]
 d2 = distances[2]
 d3 = distances[3]
+dt = distances[2026]
 
-for i in range(29, 57):
-    for j in range(30, 60):
-        if (abs(47-i) + abs(30-j)) == d1 and (abs(29-i) + abs(59-j)) == d2 and (abs(56-i) + abs(35-j)) == d3:
-            print(i, j)
+d2026, _ = dijkstra(G, 2026)
+t1, t2, t3 = d2026[1], d2026[2], d2026[3]
+
+# we don't know the coords for the top-left corner though, but we can calibrate
+# those using the coords of 1, 2, 3
+for i in range(-100, 100):
+    for j in range(-100, 100):
+        if (abs(47 - i) + abs(30 - j) == d1 and
+            abs(29 - i) + abs(59 - j) == d2 and
+            abs(56 - i) + abs(35 - j) == d3):
+            
+            for dx in range(-dt, dt + 1):
+                rem = dt - abs(dx)
+                for dy in ({-rem, rem}):
+                    di, dj = i + dx, j + dy
+                    if (abs(47 - di) + abs(30 - dj) == t1 and
+                        abs(29 - di) + abs(59 - dj) == t2 and
+                        abs(56 - di) + abs(35 - dj) == t3):
+                        print(f"tl=({i},{j}) -> 2026=({di},{dj})")
