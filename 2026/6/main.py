@@ -87,17 +87,23 @@ t1, t2, t3 = d2026[1], d2026[2], d2026[3]
 
 # we don't know the coords for the top-left corner though, but we can calibrate
 # those using the coords of 1, 2, 3
-for i in range(-100, 100):
-    for j in range(-100, 100):
-        if (abs(47 - i) + abs(30 - j) == d1 and
-            abs(29 - i) + abs(59 - j) == d2 and
-            abs(56 - i) + abs(35 - j) == d3):
-            
-            for dx in range(-dt, dt + 1):
-                rem = dt - abs(dx)
-                for dy in ({-rem, rem}):
-                    di, dj = i + dx, j + dy
-                    if (abs(47 - di) + abs(30 - dj) == t1 and
-                        abs(29 - di) + abs(59 - dj) == t2 and
-                        abs(56 - di) + abs(35 - dj) == t3):
-                        print(f"tl=({i},{j}) -> 2026=({di},{dj})")
+distances_2026, _ = dijkstra(G, 2026)
+
+# Calibrate using the coords of 1, 2, 3
+for i in range(29):
+    for j in range(56):
+        if (abs(47-i) + abs(30-j)) == d1 and (abs(29-i) + abs(59-j)) == d2 and (abs(56-i) + abs(35-j)) == d3:            
+            # Walk the exact Manhattan diamond of radius dt centered at (i, j)
+            for di in range(i - dt, i + dt + 1):
+                rem = dt - abs(di - i)
+                for dj in ({j - rem, j + rem}):
+                    if (abs(47-di) + abs(30-dj)) == distances_2026[1] and (abs(29-di) + abs(59-dj)) == distances_2026[2] and (abs(56-di) + abs(35-dj)) == distances_2026[3]:            
+                        print(di, dj)
+                        break
+                else:
+                    continue
+                break
+            break
+    else:
+        continue
+    break
